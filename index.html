@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:#fff;background:linear-gradient(160deg,#8e0b16,#c0141f 50%,#7a0812) fixed;overflow-x:hidden}
+body.locked{overflow:hidden}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+
+/* ---------- LOCK SCREEN ---------- */
+#lock{position:fixed;inset:0;z-index:50;background:#f3efee;color:#3a3032;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#lock svg{width:34px;height:34px;fill:#c0141f}
+#dots{display:flex;gap:12px}
+#dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #9c9092;transition:.15s}
+#dots i.on{background:#c0141f;border-color:#c0141f;transform:scale(1.15)}
+#keys{display:grid;grid-template-columns:repeat(3,66px);gap:14px}
+#keys button{width:66px;height:66px;border:none;border-radius:50%;background:#e4dede;color:#3a3032;font:500 20px 'Poppins',sans-serif;cursor:pointer;transition:.15s}
+#keys button:hover{background:#d8d0d0}
+#keys button:active{transform:scale(.93)}
+#keys .soft{background:#f2d3d6;color:#b3121c}
+#msg{height:18px;font-size:13px;color:#b3121c}
+#lock.shake #dots{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#flowers{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;display:none;transition:opacity 1.2s}
+
+/* ---------- MAIN ---------- */
+main{visibility:hidden}
+main.show{visibility:visible}
+.s{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;position:relative;text-align:center}
+
+/* photos */
+#photos{min-height:150vh}
+#photos h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.1;text-shadow:0 4px 18px rgba(60,0,5,.6);position:relative;z-index:5;max-width:90%}
+#layer{position:absolute;inset:0}
+.pol{position:absolute;width:clamp(120px,27vw,260px);background:#fff;padding:10px 10px 46px;box-shadow:0 10px 24px rgba(40,0,5,.45);transform:translateY(-60px) rotate(var(--r));opacity:0;transition:transform .8s cubic-bezier(.2,.9,.3,1.1),opacity .6s;transition-delay:var(--d)}.in .pol{transform:rotate(var(--r));opacity:1}
+.pol:hover{transform:rotate(0) scale(1.08);z-index:6}
+.ph{aspect-ratio:1;background:#f3d4d8;position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.empty::after{content:"❤";position:absolute;inset:0;display:grid;place-items:center;color:#d9434f;font-size:2rem}
+.pol span{position:absolute;left:0;right:0;bottom:9px;font:500 1.3rem 'Caveat',cursive;color:#444}
+/* letter */
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:24px;backdrop-filter:blur(6px);box-shadow:0 20px 50px rgba(50,0,5,.35)}
+#letterBox{max-width:660px;width:100%;min-height:320px;padding:42px 34px;font:700 clamp(1.3rem,3.6vw,1.75rem)/1.6 'Caveat',cursive;white-space:pre-wrap;text-align:center}
+#letterBox.typing::after{content:"|";margin-left:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* songs */
+.title{font-size:clamp(2.6rem,7vw,4rem);text-shadow:0 3px 14px rgba(60,0,5,.5)}
+.sub{font:700 clamp(1.3rem,3.5vw,1.7rem)/1.5 'Caveat',cursive;max-width:560px;opacity:.95;margin:6px 0 34px}
+#songGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;width:100%;max-width:880px}
+.card{padding:14px;border-radius:22px;background:rgba(0,0,0,.14);border:2px solid rgba(255,255,255,.2);box-shadow:0 14px 30px rgba(50,0,5,.35)}
+.card iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+
+/* final */
+#final{overflow:hidden}
+#final::before,#final::after{content:"";position:absolute;inset:-60px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 49C13 35 9 23 15 16c5-5 13-3 17 3 4-6 12-8 17-3 6 7 2 19-17 33z' fill='%23e0202c'/%3E%3C/svg%3E");background-size:64px;opacity:.8;animation:drift 40s linear infinite}
+#final::after{background-position:32px 32px;opacity:.55;animation-duration:60s}
+@keyframes drift{to{transform:translateY(64px)}}
+.fav{position:relative;z-index:2;width:100%;max-width:420px;margin-bottom:40px}
+.favtext{font:700 clamp(1.4rem,4vw,1.9rem)/1.4 'Caveat',cursive;margin-bottom:16px;text-shadow:0 2px 12px rgba(60,0,5,.8)}
+#final h1{position:relative;z-index:2;font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.2;text-shadow:0 4px 20px rgba(60,0,5,.9)}
+@media (prefers-reduced-motion:reduce){#final::before,#final::after{animation:none}.pol{transition:none}}
+</style>
+</head>
+<body class="locked">
+
+<!-- LOCK SCREEN -->
+<div id="lock">
+  <svg viewBox="0 0 24 24"><path d="M12 21C4 15 2 10 4.5 6.8 6.6 4.2 10.2 4.6 12 7.4c1.8-2.8 5.4-3.2 7.5-.6C22 10 20 15 12 21z"/></svg>
+  <div id="dots"></div>
+  <div id="keys"></div>
+  <p id="msg"></p>
+</div>
+<canvas id="flowers"></canvas>
+
+<main id="main">
+  <section class="s" id="photos">
+    <div id="layer"></div>
+    <h1 class="script">Happy Birthday, my LOVE🎂</h1>
+  </section>
+
+  <section class="s" id="letter">
+    <div id="letterBox" class="glass"></div>
+  </section>
+
+  <section class="s" id="songs">
+    <h2 class="title script">i love you baby😘</h2>
+    <p class="sub">This song is exclusively dedicated to the love of my life, my beautiful wife ❤️</p>
+    <div id="songGrid"></div>
+  </section>
+
+  <section class="s" id="final">
+    <div class="fav">
+  <p class="favtext">It's our favourite 💦💦💦💦</p>
+  <div class="card"><iframe src="https://open.spotify.com/embed/track/5X51EwGKPHSztlINKLrENP?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+</div>
+    <h1 class="script">I love you baby kela  ahhh ahhhhh aaahhhhhhhhhhh💦💦💦💦</h1>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   EDIT ONLY THIS PART
+   ========================================================= */
+const CORRECT_PIN = "2827";        // your secret code (any number of digits)
+
+const PHOTOS = [                   // add or remove lines to change photos
+  { src: "images/photo1.jpg", cap: "amr bou" },
+  { src: "images/photo2.jpg", cap: "jaan..." },
+  { src: "images/photo3.jpg", cap: "NikkisRikkies" }
+];
+
+const LETTER = `My wife❤️,
+
+Today is the day you came into this world,  You're such a beautiful soul and a genuinely wonderful human being. I admire the person you are, and I'm so grateful that you exist. I wish you endless happiness, love, peace, and success in every chapter of your life. Never stop being the beautiful person you are.
+Happy Birthday🎂, my love, my beautiful wife, my bou. ❤️
+
+I love you so, so much💗`;
+
+
+
+const SONGS = [                    // Spotify track IDs (the part after /track/)
+  "7D0RhFcb3CrfPuTJ0obrod",
+  "5kRPPEWFJIMox5qIkQkiz5"
+];
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+let entered = "";
+
+/* ----- build lock screen ----- */
+CORRECT_PIN.split("").forEach(() => $("dots").appendChild(document.createElement("i")));
+[1,2,3,4,5,6,7,8,9,"C",0,"⌫"].forEach(k => {
+  const b = document.createElement("button");
+  b.textContent = k;
+  if (k === "C" || k === "⌫") b.className = "soft";
+  b.onclick = () => key(k);
+  $("keys").appendChild(b);
+});
+function paint(){ [...$("dots").children].forEach((d,i)=>d.classList.toggle("on", i < entered.length)); }
+function key(k){
+  if (document.body.classList.contains("busy")) return;
+  $("msg").textContent = "";
+  if (k === "C") entered = "";
+  else if (k === "⌫") entered = entered.slice(0,-1);
+  else if (entered.length < CORRECT_PIN.length) entered += k;
+  paint();
+  if (entered.length === CORRECT_PIN.length) setTimeout(check, 180);
+}
+document.addEventListener("keydown", e => {
+  if (!document.body.classList.contains("locked")) return;
+  if (/^\d$/.test(e.key)) key(e.key);
+  else if (e.key === "Backspace") key("⌫");
+});
+function check(){
+  if (entered === CORRECT_PIN) { document.body.classList.add("busy"); unlock(); }
+  else {
+    $("msg").textContent = "Wrong code. Try again.";
+    $("lock").classList.add("shake");
+    setTimeout(()=>$("lock").classList.remove("shake"), 450);
+    entered = ""; paint();
+  }
+}
+
+/* ----- paper-flower wall that opens the page ----- */
+const PAL = [["#e63946","#ff8fa3"],["#f08a3c","#ffd2a1"],["#f6d55c","#fff3b0"],["#4ea8de","#b3dbf7"],["#7b5ea7","#cbbbea"],["#4caf91","#c3ead9"],["#f7f3f0","#d6cecb"],["#ff6f9c","#ffc2d4"]];
+function rose(ctx,x,y,r,c){
+  for (let k=0;k<5;k++){
+    const rr = r*(1-k*.18), n = 7;
+    ctx.fillStyle = k%2 ? c[1] : c[0];
+    ctx.strokeStyle = "rgba(0,0,0,.14)"; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i=0;i<=n*8;i++){
+      const a = i/(n*8)*Math.PI*2 + k*.6, w = rr*(1+.12*Math.sin(a*n));
+      ctx.lineTo(x+Math.cos(a)*w, y+Math.sin(a)*w);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+}
+function unlock(){
+  const cv = $("flowers"), ctx = cv.getContext("2d");
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  cv.style.display = "block"; cv.style.opacity = 1;
+  const s = Math.max(64, W/9), list = [];
+  for (let y=-s/2; y<H+s; y+=s*.82)
+    for (let x=-s/2; x<W+s; x+=s*.82){
+      const fx = x+(Math.random()-.5)*s*.3, fy = y+(Math.random()-.5)*s*.3;
+      const d = Math.hypot(fx-W/2, fy-H/2)/Math.hypot(W/2,H/2);
+      list.push({x:fx,y:fy,r:s*(.55+Math.random()*.2),c:PAL[Math.random()*PAL.length|0],t:d*1100+Math.random()*350});
+    }
+  list.sort((a,b)=>a.t-b.t);
+  const t0 = performance.now(); let opened = false;
+  (function frame(now){
+    const t = now-t0;
+    ctx.fillStyle = "#f3efee"; ctx.fillRect(0,0,W,H);
+    list.forEach(f=>{
+      const p = Math.min(1,Math.max(0,(t-f.t)/600));
+      if (p>0){ const e = 1+2.2*Math.pow(p-1,3)+1.2*Math.pow(p-1,2); rose(ctx,f.x,f.y,f.r*e,f.c); }
+    });
+    if (t > 2300 && !opened){
+      opened = true;
+      $("lock").style.display = "none";
+      document.body.classList.remove("locked","busy");
+      $("main").classList.add("show");
+      scrollTo(0,0);
+      cv.style.opacity = 0;
+      setTimeout(()=>{ cv.style.display="none"; watch(); }, 1300);
+    }
+    if (!opened) requestAnimationFrame(frame);
+  })(t0);
+}
+
+/* ----- build polaroids ----- */
+const SLOTS = [[5,6],[27,3],[52,4],[70,5],[72,18],[3,30],[70,50],[5,57],[24,70],[52,70],[68,66],[10,80]];
+PHOTOS.forEach((p,i)=>{
+  const slot = SLOTS[Math.floor(i*SLOTS.length/PHOTOS.length)];
+  const d = document.createElement("div");
+  d.className = "pol";
+  d.style.cssText = `left:${slot[0]}%;top:${slot[1]}%;--r:${(Math.random()*16-8).toFixed(1)}deg;--d:${i*0.12}s`;
+  d.innerHTML = `<div class="ph"><img src="${p.src}" alt=""></div><span>${p.cap}</span>`;
+  const img = d.querySelector("img");
+  img.onerror = () => { img.style.visibility="hidden"; d.querySelector(".ph").classList.add("empty"); };
+  $("layer").appendChild(d);
+});
+
+/* ----- build songs ----- */
+SONGS.forEach(id=>{
+  const c = document.createElement("div");
+  c.className = "card";
+  c.innerHTML = `<iframe src="https://open.spotify.com/embed/track/${id}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+  $("songGrid").appendChild(c);
+});
+
+/* ----- scroll moments: photos drop in, letter types out ----- */
+function watch(){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if (!e.isIntersecting) return;
+    if (e.target.id === "photos") e.target.classList.add("in");
+    if (e.target.id === "letter") typeLetter();
+    io.unobserve(e.target);
+  }), {threshold:.35});
+  io.observe($("photos")); io.observe($("letter"));
+}
+function typeLetter(){
+  const box = $("letterBox"); let i = 0;
+  box.classList.add("typing");
+  (function step(){
+    box.textContent = LETTER.slice(0,++i);
+    if (i < LETTER.length) setTimeout(step, 55); else box.classList.remove("typing");
+  })();
+}
+</script>
+</body>
+</html>
